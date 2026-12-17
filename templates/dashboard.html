@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoanMate Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>LoanMate</h2>
+    <a href="{{ url_for('logout') }}">Logout</a>
+</nav>
+
+<section class="dashboard-container">
+
+    <h1>Hello, {{ name }}!</h1>
+
+    <p>Welcome to your LoanMate dashboard.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="dashboard-card">
+        <h2>Your Account</h2>
+        <p>You have successfully logged in.</p>
+        <p>Your account is connected to the LoanMate database.</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h2>Loan Management</h2>
+        <p>Apply for a new loan and track your applications.</p>
+
+        <a href="{{ url_for('apply_loan') }}" class="btn">
+            Apply for Loan
+        </a>
+    </div>
+
+    <div class="dashboard-card">
+        <h2>My Loan Applications</h2>
+
+        {% if loans %}
+
+        <div style="overflow-x:auto;">
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Loan Amount</th>
+                    <th>Interest Rate</th>
+                    <th>Tenure</th>
+                    <th>Status</th>
+                </tr>
+
+                {% for loan in loans %}
+                <tr>
+                    <td>{{ loan.id }}</td>
+                    <td>₹{{ "%.2f"|format(loan.loan_amount) }}</td>
+                    <td>{{ loan.interest_rate }}%</td>
+                    <td>{{ loan.tenure }} months</td>
+                    <td>{{ loan.status }}</td>
+                </tr>
+                {% endfor %}
+
+            </table>
+        </div>
+
+        {% else %}
+
+        <p>You have not submitted any loan applications yet.</p>
+
+        {% endif %}
+    </div>
+
+    <a href="{{ url_for('home') }}" class="btn">
+        Back to Home
+    </a>
+
+</section>
+
+</body>
+</html>

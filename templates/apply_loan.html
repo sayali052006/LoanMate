@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Loan | LoanMate</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>LoanMate</h2>
+    <div>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</nav>
+
+<section class="auth-container">
+
+    <div class="auth-card">
+
+        <h1>Apply for a Loan</h1>
+
+        <p>Enter your loan details below.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>Loan Amount (₹)</label>
+            <input
+                type="number"
+                name="loan_amount"
+                placeholder="Enter loan amount"
+                min="1"
+                step="0.01"
+                required
+            >
+
+            <label>Annual Interest Rate (%)</label>
+            <input
+                type="number"
+                name="interest_rate"
+                placeholder="Enter interest rate"
+                min="0"
+                max="100"
+                step="0.01"
+                required
+            >
+
+            <label>Loan Tenure (Months)</label>
+            <input
+                type="number"
+                name="tenure"
+                placeholder="Enter tenure in months"
+                min="1"
+                max="600"
+                required
+            >
+
+            <button type="submit">
+                Submit Application
+            </button>
+
+        </form>
+
+        <p class="auth-link">
+            <a href="{{ url_for('dashboard') }}">
+                Back to Dashboard
+            </a>
+        </p>
+
+        <p class="auth-link">
+            Demo application only. Submission does not mean
+            loan approval or a real lending offer.
+        </p>
+
+    </div>
+
+</section>
+
+</body>
+</html>
